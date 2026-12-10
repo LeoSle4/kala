@@ -157,7 +157,7 @@ export function EmpleadosPage() {
                   <input id="emp-clave" type={verClave ? 'text' : 'password'} autoComplete="new-password" {...campo('clave')} />
                   <button type="button" className="emp-ver" onClick={() => setVerClave(!verClave)} aria-pressed={verClave}>{verClave ? 'Ocultar' : 'Mostrar'}</button>
                 </div>
-                {errores.clave ? <p id="err-clave" role="alert" className="emp-err">{errores.clave}</p> : <p className="emp-pista">Al menos 12 caracteres. No se vuelve a mostrar.</p>}
+                {errores.clave ? <p id="err-clave" role="alert" className="emp-err">{errores.clave}</p> : <p className="emp-pista">Al menos 8 caracteres. No se vuelve a mostrar.</p>}
               </div>
             </div>
             <button type="submit" className="boton boton-primario emp-enviar" disabled={ocupado}>Dar de alta</button>

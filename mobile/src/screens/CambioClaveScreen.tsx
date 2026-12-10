@@ -5,7 +5,7 @@ import { Boton } from '../components/Boton'
 import { Fondo } from '../components/Fondo'
 import { color, fuente, radio } from '../theme'
 
-const MINIMO = 12
+const MINIMO = 8
 
 interface Props {
   alVolver: () => void

@@ -107,8 +107,17 @@ class AdminInicialTest {
 
     @Test
     void conContrasenaCorta_noCreaNada() {
-        adminInicial(CORREO, "corta").crearSiHaceFalta();
+        adminInicial(CORREO, "x".repeat(7)).crearSiHaceFalta();
 
         verifyNoInteractions(usuarios, administradores);
+    }
+
+    @Test
+    void conContrasenaDe8Caracteres_creaElAdministrador() {
+        when(usuarios.findByEmail(CORREO)).thenReturn(Optional.of(usuarioConId(CORREO, 7L)));
+
+        adminInicial(CORREO, "x".repeat(8)).crearSiHaceFalta();
+
+        verify(administradores).save(any());
     }
 }

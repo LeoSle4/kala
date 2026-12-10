@@ -28,7 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class GestionUsuariosService {
 
-    static final int CLAVE_MINIMA = 12;
+    static final int CLAVE_MINIMA = 8;
     // BCrypt trabaja con los primeros 72 bytes: más largo se descartaría en silencio.
     static final int CLAVE_MAXIMA_BYTES = 72;
     private static final int LARGO_MAXIMO = 150;
