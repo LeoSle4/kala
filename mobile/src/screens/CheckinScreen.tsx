@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native'
-import { api, ErrorApi } from '../api/cliente'
+import { api, MODO_DEMO, ErrorApi } from '../api/cliente'
 import type { ItemCuestionario } from '../api/tipos'
 import { Boton } from '../components/Boton'
 import { Cabecera } from '../components/Cabecera'
@@ -44,6 +44,7 @@ export function CheckinScreen({ alAyuda, alSalir, alCambiarClave, alSesionVencid
   const [envio, setEnvio] = useState<EnvioItem | null>(null)
   const [envios, setEnvios] = useState<EnvioItem[]>([])
   const [mensaje, setMensaje] = useState<string | null>(null)
+  const [quedanEncuestas, setQuedanEncuestas] = useState(false)
 
   const cargar = useCallback(async () => {
     setFase('cargando')
@@ -109,6 +110,10 @@ export function CheckinScreen({ alAyuda, alSalir, alCambiarClave, alSesionVencid
       setFase('privacidad')
       return
     }
+    // Si queda otra encuesta pendiente, la pantalla final ofrece seguir con ella. Si no se puede consultar, no la ofrece.
+    // Los datos sintéticos (MODO_DEMO) siempre devuelven lo mismo, así que ahí no se ofrece.
+    const quedan = MODO_DEMO ? [] : await api.pendientes().catch(() => [])
+    setQuedanEncuestas(quedan.length > 0)
     setEnvios([])
     setValor(null)
     setEnvio(null)
@@ -144,7 +149,8 @@ export function CheckinScreen({ alAyuda, alSalir, alCambiarClave, alSesionVencid
         )}
 
         {fase === 'listo' && (
-          <Estado titulo="Listo por hoy" texto="Gracias por responder. Tus respuestas salieron mezcladas con ruido: nadie puede ver las tuyas.">
+          <Estado titulo={quedanEncuestas ? 'Encuesta enviada' : 'Listo por hoy'} texto="Gracias por responder. Tus respuestas salieron mezcladas con ruido: nadie puede ver las tuyas.">
+            {quedanEncuestas && <Boton texto="Siguiente encuesta" alPulsar={() => void cargar()} />}
             <Boton texto="Cambiar mi contraseña" variante="secundario" alPulsar={alCambiarClave} />
             <Boton texto="Salir" variante="secundario" alPulsar={alSalir} />
           </Estado>
