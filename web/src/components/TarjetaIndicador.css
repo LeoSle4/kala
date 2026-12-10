@@ -6,3 +6,4 @@
 .t-valor.apagado { color: var(--tinta-2); }
 .t-nota { font-size: 0.90625rem; color: var(--tinta-2); margin-top: auto; }
 .tarjeta .medidor { margin-top: 6px; }
+.t-pregunta { color: var(--tinta-2); font-size: 0.9375rem; line-height: 1.45; }

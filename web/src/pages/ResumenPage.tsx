@@ -7,6 +7,7 @@ import { PanelPulso } from '../components/PanelPulso'
 import { ResumenSemana } from '../components/ResumenSemana'
 import { SelectorEquipos } from '../components/SelectorEquipos'
 import { TarjetaIndicador } from '../components/TarjetaIndicador'
+import { agruparPorCuestionario } from '../lib/cuestionarios'
 import { separarPrincipal } from '../lib/principal'
 import { etiquetaSemana, lunesActual, moverSemanas } from '../lib/semana'
 import './ResumenPage.css'
@@ -116,13 +117,21 @@ export function ResumenPage() {
           ) : (
             <>
               {principal && <PanelPulso item={principal} total={datos.totalRespuestas} />}
-              {resto.length > 0 && (
-                <div className="resumen-pares">
-                  {resto.map((item, i) => (
-                    <TarjetaIndicador key={item.itemId} item={item} total={datos.totalRespuestas} retardo={900 + i * 100} />
-                  ))}
-                </div>
-              )}
+              {agruparPorCuestionario(resto).map((grupo) => (
+                <section key={grupo.codigo ?? 'sin-cuestionario'} className="resumen-grupo">
+                  {grupo.titulo && (
+                    <header>
+                      <h2>{grupo.titulo}</h2>
+                      {grupo.lectura && <p>{grupo.lectura}</p>}
+                    </header>
+                  )}
+                  <div className="resumen-pares">
+                    {grupo.items.map((item) => (
+                      <TarjetaIndicador key={item.itemId} item={item} total={datos.totalRespuestas} retardo={900 + resto.indexOf(item) * 100} />
+                    ))}
+                  </div>
+                </section>
+              ))}
             </>
           ))}
         </div>

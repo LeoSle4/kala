@@ -89,6 +89,9 @@ export interface ItemDashboard {
   valorMax?: number | null
   // Cuántas respuestas tuvo este ítem en la ventana. Los servidores antiguos no lo envían.
   respuestas?: number | null
+  // Código del cuestionario y texto de la pregunta. Los servidores antiguos no los envían.
+  cuestionario?: string | null
+  texto?: string | null
 }
 
 export interface Dashboard {

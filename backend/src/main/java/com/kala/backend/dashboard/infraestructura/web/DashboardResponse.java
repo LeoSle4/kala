@@ -22,7 +22,9 @@ public record DashboardResponse(
             Double mediaEstimada,
             Integer valorMin,
             Integer valorMax,
-            Long respuestas
+            Long respuestas,
+            String cuestionario,
+            String texto
     ) {
     }
 }

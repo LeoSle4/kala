@@ -18,8 +18,18 @@ public interface LecturaDashboard {
             int valorMin,
             int valorMax,
             BigDecimal suma,
-            long n
+            long n,
+            String cuestionario,
+            String texto
     ) {
+
+        // Una fila sin los datos de presentación del ítem (código del cuestionario y pregunta).
+        public FilaItem(Long itemId, String tema, Long configuracionLdpId, String mecanismo,
+                        BigDecimal probabilidadVerdad, BigDecimal epsilon, int valorMin, int valorMax,
+                        BigDecimal suma, long n) {
+            this(itemId, tema, configuracionLdpId, mecanismo, probabilidadVerdad, epsilon, valorMin, valorMax, suma, n,
+                    null, null);
+        }
     }
 
     boolean equipoPerteneceAEmpresa(Long equipoId, Long empresaId);

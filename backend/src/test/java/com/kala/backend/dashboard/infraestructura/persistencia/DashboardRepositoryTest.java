@@ -26,13 +26,15 @@ import org.springframework.test.context.jdbc.Sql;
                 + "fecha DATE, suma_reportada NUMERIC(14,4), total_respuestas INT)",
         "CREATE TEMPORARY TABLE configuracion_ldp (id BIGINT, mecanismo VARCHAR(25), "
                 + "probabilidad_verdad DECIMAL(4,3), epsilon DECIMAL(6,3))",
-        "CREATE TEMPORARY TABLE item_cuestionario (id BIGINT, tema VARCHAR(100), escala_id BIGINT, "
-                + "configuracion_ldp_id BIGINT)",
+        "CREATE TEMPORARY TABLE cuestionario (id BIGINT, codigo VARCHAR(20))",
+        "CREATE TEMPORARY TABLE item_cuestionario (id BIGINT, cuestionario_id BIGINT, tema VARCHAR(100), "
+                + "texto VARCHAR(500), escala_id BIGINT, configuracion_ldp_id BIGINT)",
         "CREATE TEMPORARY TABLE escala_respuesta (id BIGINT, valor_min SMALLINT, valor_max SMALLINT)",
         "INSERT INTO equipo VALUES (10, 1), (11, 2)",
         "INSERT INTO escala_respuesta VALUES (1, 0, 1)",
         "INSERT INTO configuracion_ldp VALUES (2, 'RANDOMIZED_RESPONSE', 0.750, NULL)",
-        "INSERT INTO item_cuestionario VALUES (3, 'Pulso', 1, 2)",
+        "INSERT INTO cuestionario VALUES (5, 'PULSO')",
+        "INSERT INTO item_cuestionario VALUES (3, 5, 'Pulso', 'Fue una buena semana', 1, 2)",
         // Equipo 10: dos días dentro de la semana del lunes 2026-03-09 (suman 20 y 40), uno antes y uno después.
         "INSERT INTO agregado_item VALUES (10, 3, 2, DATE '2026-03-09', 8, 12), (10, 3, 2, DATE '2026-03-15', 12, 28)",
         "INSERT INTO agregado_item VALUES (10, 3, 2, DATE '2026-03-08', 99, 99), (10, 3, 2, DATE '2026-03-16', 99, 99)",
@@ -54,6 +56,8 @@ class DashboardRepositoryTest {
         FilaItem fila = filas.get(0);
         assertThat(fila.itemId()).isEqualTo(3L);
         assertThat(fila.tema()).isEqualTo("Pulso");
+        assertThat(fila.cuestionario()).isEqualTo("PULSO");
+        assertThat(fila.texto()).isEqualTo("Fue una buena semana");
         assertThat(fila.mecanismo()).isEqualTo("RANDOMIZED_RESPONSE");
         assertThat(fila.probabilidadVerdad()).isEqualByComparingTo("0.750");
         assertThat(fila.valorMin()).isZero();

@@ -35,3 +35,4 @@
   .pc-cifra b { font-size: 4.5rem; }
   .pc-sim { flex-direction: column; align-items: flex-start; }
 }
+.pc-texto { color: var(--tinta-2); font-size: 0.9375rem; line-height: 1.45; }
