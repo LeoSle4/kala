@@ -1,0 +1,32 @@
+# Backend de Kala en Render. La base de datos está en Neon, no en Render. Ver DEPLOY.md.
+services:
+  - type: web
+    name: kala-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/publico/estado
+    # Despliega solo cuando el CI de main pasó.
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - backend/**
+        - render.yaml
+    envVars:
+      - key: PORT
+        value: 8090
+      - key: KALA_DB_URL
+        sync: false
+      - key: KALA_DB_USER
+        sync: false
+      - key: KALA_DB_PASSWORD
+        sync: false
+      - key: KALA_SESSION_SECRET
+        generateValue: true
+      - key: JWT_SECRET_BASE64
+        generateValue: true
+      - key: KALA_ADMIN_EMAIL
+        sync: false
+      - key: KALA_ADMIN_PASSWORD
+        sync: false

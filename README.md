@@ -35,6 +35,9 @@ cd mobile && npm install && EXPO_PUBLIC_DEMO=1 npx expo start
 En el panel, `VITE_DEMO_ROL=ADMIN` o `VITE_DEMO_ROL=COORDINADOR_BIENESTAR` muestran las otras vistas. En la app, escanea el
 QR con Expo Go.
 
+Para ver el producto completo con el backend (30 respuestas y una persona para contestar en vivo), usa la
+[demo](scripts/demo/README.md). Para publicarlo, [`DEPLOY.md`](DEPLOY.md).
+
 ## Probarlo contra el backend real
 
 1. Arranca el backend (puerto **8090**) con sus variables de entorno: ver [`backend/README.md`](backend/README.md#arrancar).
