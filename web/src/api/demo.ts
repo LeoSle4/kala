@@ -1,7 +1,7 @@
 import type { ContactoAyuda, Cuestionario, Dashboard, Empleado, Empresa, Equipo, NuevoEmpleadoSolicitud, Perfil, Presupuesto, Solicitud } from './tipos'
 
-// Synthetic data for working without the backend (VITE_DEMO=1). The UI labels it as synthetic.
-// Mutable on purpose: the demo lets you create, rename and delete teams in memory.
+// Datos sintéticos para trabajar sin el backend (VITE_DEMO=1). La interfaz los marca como sintéticos.
+// Mutable a propósito: la demo permite crear, renombrar y eliminar equipos en memoria.
 const equipos: Equipo[] = [
   { id: 1, nombre: 'Operaciones Lima', empresaId: 1 },
   { id: 2, nombre: 'Ventas', empresaId: 1 },
@@ -27,7 +27,7 @@ function dashboard(equipoId: number, semana: string): Dashboard {
   }
 }
 
-// VITE_DEMO_ROL=ADMIN (or COORDINADOR_BIENESTAR) shows the panel as that role; an admin has no company of their own.
+// VITE_DEMO_ROL=ADMIN (o COORDINADOR_BIENESTAR) muestra el panel con ese rol; un administrador no tiene empresa propia.
 const rolDemo = (import.meta.env.VITE_DEMO_ROL ?? 'RRHH') as Perfil['roles'][number]
 const perfil: Perfil = rolDemo === 'ADMIN' ? { username: 'admin@demo.kala', uid: 1, roles: ['ADMIN'] } : { username: 'rrhh@demo.kala', uid: 1, roles: [rolDemo], empresaId: 1 }
 
@@ -68,7 +68,7 @@ function cambiarEstadoEmpleado(id: number, activo: boolean): void {
   if (p) p.activo = activo
 }
 
-// Epsilon each questionnaire adds to the monthly spend (illustrative demo values).
+// Épsilon que cada cuestionario suma al gasto mensual (valores ilustrativos de la demo).
 const GASTO: Record<number, number> = { 1: 1.1, 2: 5, 3: 6, 4: 7 }
 const catalogo: Cuestionario[] = [
   { id: 1, codigo: 'PULSO', nombre: 'Pulso semanal', cadenciaDias: 7, itemsPorEnvio: null, activo: true },

@@ -30,6 +30,8 @@ export function SesionProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  // Lo llama el formulario de login: envía las credenciales a la API (api.iniciarSesion) y solo deja entrar a RRHH,
+  // coordinación y administración; si la cuenta es de empleado, cierra la sesión y lanza un error.
   const iniciar = useCallback(async (username: string, password: string) => {
     const p = await api.iniciarSesion(username, password)
     if (!p.roles.some((r) => ROLES_PANEL.includes(r))) {

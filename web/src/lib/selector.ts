@@ -1,11 +1,11 @@
-// Keyboard behaviour of the custom select, kept free of the DOM so it can be tested.
+// Comportamiento de teclado del select personalizado, sin depender del DOM para poder probarlo.
 
 export interface OpcionSelector {
   valor: string
   texto: string
 }
 
-// Next active index for a navigation key. It stops at the ends instead of wrapping.
+// Siguiente índice activo para una tecla de navegación. Se detiene en los extremos en lugar de dar la vuelta.
 export function moverIndice(actual: number, tecla: string, total: number): number {
   if (total <= 0) return -1
   if (tecla === 'Home') return 0
@@ -17,8 +17,8 @@ export function moverIndice(actual: number, tecla: string, total: number): numbe
 
 const normalizar = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
-// Type-ahead: the first option starting with what was typed. A single repeated letter cycles through the options
-// that start with it, beginning after the current one.
+// Búsqueda al teclear: la primera opción que empieza con lo escrito. Una sola letra repetida recorre las opciones
+// que empiezan con ella, empezando después de la actual.
 export function buscarPorPrefijo(opciones: OpcionSelector[], escrito: string, desde: number): number {
   const q = normalizar(escrito)
   if (!q || opciones.length === 0) return -1

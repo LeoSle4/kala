@@ -12,7 +12,7 @@ const VACIO = { nombre: '', email: '', clave: '', equipoId: '' }
 
 export function EmpleadosPage() {
   const { perfil, cerrar } = useSesion()
-  // Listing employees is for HR and wellbeing coordination; an admin has no company of their own here.
+  // Listar empleados es tarea de RRHH y de la coordinación de bienestar; un administrador no tiene aquí empresa propia.
   const permitido = Boolean(perfil?.roles.some((r) => r === 'RRHH' || r === 'COORDINADOR_BIENESTAR'))
 
   const [empleados, setEmpleados] = useState<Empleado[] | null>(null)
@@ -71,6 +71,8 @@ export function EmpleadosPage() {
     }
   }
 
+  // FORMULARIO «Nuevo empleado»: valida correo, nombre, equipo y clave y los envía con POST /api/empleados
+  // (api.crearEmpleado). Si el servidor devuelve errores de un campo (por ejemplo, correo repetido), los muestra en él.
   async function darDeAlta(e: FormEvent) {
     e.preventDefault()
     const equipoId = form.equipoId === '' ? null : Number(form.equipoId)

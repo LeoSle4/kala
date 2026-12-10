@@ -1,5 +1,5 @@
-/* Kala · Orgánico. Flat bone ground, deep teal as the one voice, Lora for headlines, Raleway for text.
-   Numerals: never use the `font:` shorthand, it resets font-variant-numeric and the figures go old-style. */
+/* Kala · Orgánico. Fondo plano color hueso, verde azulado profundo como única voz, Lora para los titulares y Raleway para el texto.
+   Cifras: nunca uses la abreviatura `font:`, porque reinicia font-variant-numeric y los números pasan a estilo antiguo. */
 :root {
   --hueso: #f6f6f1;
   --hueso-2: #ecece5;
@@ -63,7 +63,7 @@ input { caret-color: var(--turquesa); }
 .saltar { position: absolute; left: 12px; top: -80px; z-index: 20; background: var(--tinta); color: #fff; padding: 12px 18px; border-radius: var(--r-s); }
 .saltar:focus { top: 12px; }
 
-/* Entrance: runs once when the element mounts, transform and opacity only. */
+/* Entrada: se ejecuta una sola vez al montar el elemento, solo con transform y opacity. */
 .sube { animation: sube 520ms var(--ease-enter) both; animation-delay: calc(var(--i, 0) * 60ms); }
 .asienta { animation: asienta 900ms var(--ease-enter) 200ms both; }
 .mascara { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
@@ -72,7 +72,7 @@ input { caret-color: var(--turquesa); }
 @keyframes asienta { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: none; } }
 @keyframes linea { from { transform: translateY(112%); } to { transform: none; } }
 
-/* Hover layer: fine pointer only. Cards lift 2px, buttons step 1px and sink on press. */
+/* Capa de hover: solo con puntero fino. Las tarjetas suben 2 px; los botones suben 1 px y se hunden al pulsar. */
 .boton {
   display: inline-grid; place-items: center; min-height: 44px; padding: 0 20px; border-radius: var(--r-s);
   border: 1.5px solid var(--linea); background: #fff; color: var(--tinta); font-weight: 700; cursor: pointer; text-decoration: none;

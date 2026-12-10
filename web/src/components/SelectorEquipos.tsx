@@ -21,7 +21,7 @@ function detalle(r: Resumen): { texto: string; sinResultado: boolean } {
     : { texto: `${r.totalRespuestas} respuestas · con resultado`, sinResultado: false }
 }
 
-// The teams as a list with one teal indicator that slides to the chosen one (transform only).
+// Los equipos como lista con un indicador verde azulado que se desliza hasta el elegido (solo con transform).
 export function SelectorEquipos({ equipos, resumenes, semana, activo, alElegir }: Props) {
   const botones = useRef(new Map<number, HTMLButtonElement>())
   const [pos, setPos] = useState<{ y: number; h: number } | null>(null)

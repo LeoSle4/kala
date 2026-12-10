@@ -20,7 +20,7 @@
 .m-pista::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: var(--tinta); transform: translateX(-50%) rotate(45deg); }
 .medidor:hover .m-pista, .medidor:focus-visible .m-pista { opacity: 1; transform: translate(-50%, -100%); }
 
-/* Simulation: the band glides to its new width instead of opening again. */
+/* Simulación: la banda se desliza hasta su nuevo ancho en lugar de abrirse de nuevo. */
 .medidor.desliza .m-banda, .medidor.desliza .m-corchete, .medidor.desliza .m-valor, .medidor.desliza .m-pista {
   animation: none; opacity: 1; transform: none;
   transition: left 650ms var(--ease-enter), width 650ms var(--ease-enter);

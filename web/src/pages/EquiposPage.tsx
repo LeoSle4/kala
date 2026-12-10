@@ -79,7 +79,7 @@ export function EquiposPage() {
     }
   }, [cerrar, empresaElegida, esAdmin])
 
-  // Runs one change, refreshes the list and tells screen readers what happened.
+  // Ejecuta un cambio, actualiza la lista e informa a los lectores de pantalla de lo ocurrido.
   async function ejecutar(accion: () => Promise<unknown>, mensaje: string, alFallar?: (mensaje: string) => void) {
     setError(null)
     setOcupado(true)
@@ -101,6 +101,8 @@ export function EquiposPage() {
     }
   }
 
+  // FORMULARIO «Nuevo equipo»: valida el nombre y lo envía con POST /api/equipos (api.crearEquipo).
+  // Si el servidor rechaza el nombre, el error aparece junto al campo.
   async function agregar(e: FormEvent) {
     e.preventDefault()
     const nombre = nuevo.trim()
@@ -118,6 +120,7 @@ export function EquiposPage() {
     }
   }
 
+  // FORMULARIO «Renombrar equipo»: valida el nombre y lo envía con PUT /api/equipos/{id} (api.editarEquipo).
   async function guardar(e: FormEvent, equipo: Equipo) {
     e.preventDefault()
     const nombre = texto.trim()

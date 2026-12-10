@@ -1,9 +1,9 @@
-// The privacy budget: how much noise per person per month a company allows (epsilon), and how much is used.
+// El presupuesto de privacidad: cuánto ruido por persona al mes permite una empresa (épsilon) y cuánto se ha usado.
 export const MAXIMO_PERMITIDO = 999.999
 
 export type ResultadoMaximo = { valor: number; error?: undefined } | { valor?: undefined; error: string }
 
-// Accepts "12,5" and "12.5". The backend requires a value above 0 and up to 999.999.
+// Acepta "12,5" y "12.5". El backend exige un valor mayor que 0 y hasta 999.999.
 export function validarMaximo(texto: string): ResultadoMaximo {
   const limpio = texto.trim().replace(',', '.')
   if (!limpio) return { error: 'Escribe el máximo por persona.' }
@@ -16,7 +16,7 @@ export function validarMaximo(texto: string): ResultadoMaximo {
 
 export interface Uso {
   porcentaje: number
-  // 85 % or more: worth saying, never an alarm.
+  // 85 % o más: vale la pena decirlo, pero nunca como alarma.
   cerca: boolean
   agotado: boolean
 }

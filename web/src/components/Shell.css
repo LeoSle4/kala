@@ -1,5 +1,5 @@
-/* Header and content share one side margin, so they line up at every width. On very wide screens the content stops
-   growing at 1760px and is centred instead of hugging the left edge. */
+/* La cabecera y el contenido comparten un margen lateral, así que se alinean en cualquier ancho. En pantallas muy anchas el contenido deja de
+   crecer en 1760 px y se centra en lugar de pegarse al borde izquierdo. */
 .shell { --lateral: max(56px, calc((100vw - 1760px) / 2)); }
 .shell-cabecera { display: flex; align-items: center; gap: 40px; padding: 0 var(--lateral); min-height: 72px; border-bottom: 1px solid var(--linea); flex-wrap: wrap; }
 .shell-marca { font-family: var(--serif); font-size: 1.75rem; font-weight: 700; color: var(--mar); }
@@ -15,8 +15,8 @@
 .shell-salir:hover { background-size: 100% 1px; }
 .shell-contenido { padding: 32px var(--lateral) 56px; outline: none; }
 @media (max-width: 1100px) { .shell { --lateral: 32px; } }
-/* Small screens: three tidy rows. Brand and Help share the top row (Help stays in the top-right corner), the full menu
-   scrolls sideways in the middle with a fade that says there is more, and account and sign-out sit at the two ends. */
+/* Pantallas pequeñas: tres filas ordenadas. La marca y la Ayuda comparten la fila superior (la Ayuda sigue en la esquina superior derecha), el menú completo
+   se desplaza de lado en el medio con un degradado que indica que hay más, y la cuenta y cerrar sesión quedan en los dos extremos. */
 @media (max-width: 900px) {
   .shell { --lateral: 16px; }
   .shell-cabecera {
@@ -33,7 +33,7 @@
     -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
   }
   .shell-tabs::-webkit-scrollbar { display: none; }
-  .shell-tabs::after { content: ''; flex: none; width: 20px; } /* keeps the last section clear of the fade */
+  .shell-tabs::after { content: ''; flex: none; width: 20px; } /* deja la última sección libre del degradado */
   .shell-tabs a { flex: none; white-space: nowrap; min-height: 48px; }
   .shell-cuenta-enlace { grid-area: cuenta; font-size: 0.8125rem; }
   .shell-salir { grid-area: salir; justify-self: end; font-size: 0.8125rem; }

@@ -1,6 +1,6 @@
 import type { Cuestionario, Contacto } from './tipos'
 
-// Synthetic questionnaire so the app runs without a backend (EXPO_PUBLIC_DEMO=1).
+// Cuestionario sintético para que la app funcione sin backend (EXPO_PUBLIC_DEMO=1).
 export const cuestionariosDemo: Cuestionario[] = [
   {
     id: 1, codigo: 'PULSO', nombre: 'Pulso semanal', itemsPorEnvio: null,

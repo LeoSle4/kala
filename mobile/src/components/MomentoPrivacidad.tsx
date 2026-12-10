@@ -12,7 +12,7 @@ interface Props {
 
 const decimal = (n: number) => n.toLocaleString('es-PE', { maximumFractionDigits: 1 })
 
-// Privacy made visible: the real answer stays on the phone; this is what actually leaves it.
+// La privacidad hecha visible: la respuesta real se queda en el teléfono; esto es lo que realmente sale de él.
 export function MomentoPrivacidad({ item, valorReal, envio }: Props) {
   const etiquetaReal = item.escala.opciones.find((o) => o.valor === valorReal)?.etiqueta ?? String(valorReal)
   const esRR = envio.respuestaRuidosa !== undefined

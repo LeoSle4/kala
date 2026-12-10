@@ -7,7 +7,7 @@ interface Props {
   valor: string
   opciones: OpcionSelector[]
   alCambiar: (valor: string) => void
-  // Name of the list for screen readers; the visible <label htmlFor={id}> names the control itself.
+  // Nombre de la lista para lectores de pantalla; la <label htmlFor={id}> visible nombra el control en sí.
   etiqueta?: string
   marcador?: string
   invalido?: boolean
@@ -15,8 +15,8 @@ interface Props {
   deshabilitado?: boolean
 }
 
-// A dropdown drawn with the panel's own design (the native menu cannot be styled), following the ARIA
-// "select-only combobox" pattern: arrows, Home/End, Enter or Space to choose, Escape to close, type-ahead.
+// Un desplegable dibujado con el diseño propio del panel (el menú nativo no se puede estilizar), que sigue el patrón ARIA
+// "select-only combobox": flechas, Inicio/Fin, Enter o Espacio para elegir, Escape para cerrar y búsqueda al teclear.
 export function Selector({ id, valor, opciones, alCambiar, etiqueta = 'Opciones', marcador = 'Elige una opción', invalido, descritoPor, deshabilitado }: Props) {
   const [abierto, setAbierto] = useState(false)
   const [activo, setActivo] = useState(-1)

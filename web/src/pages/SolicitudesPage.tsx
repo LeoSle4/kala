@@ -69,7 +69,7 @@ export function SolicitudesPage() {
       return true
     } catch (e) {
       manejar(e, 'No pudimos completar el cambio.')
-      // A conflict means someone else changed it first: show how it is now.
+      // Un conflicto significa que otra persona lo cambió antes: se muestra cómo está ahora.
       if (e instanceof ErrorApi && e.estado === 409) await recargar().catch(() => undefined)
       return false
     } finally {
@@ -77,6 +77,8 @@ export function SolicitudesPage() {
     }
   }
 
+  // FORMULARIO «Nuevo contacto de ayuda»: valida nombre, tipo y teléfono o correo, y lo envía con
+  // POST /api/ayuda/contactos (api.crearContactoAyuda).
   async function agregarContacto(e: FormEvent) {
     e.preventDefault()
     const problemas = validarContacto(form)

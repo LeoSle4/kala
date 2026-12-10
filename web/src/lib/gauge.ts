@@ -1,4 +1,4 @@
-// Pure geometry for the uncertainty gauge: every number the drawing needs, with no DOM.
+// Geometría pura del medidor de incertidumbre: todos los números que necesita el dibujo, sin DOM.
 
 export interface Scale {
   min: number
@@ -13,7 +13,7 @@ export interface Interval {
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 
-// Position of a value on its scale, 0 to 100, clamped to the track.
+// Posición de un valor en su escala, de 0 a 100, limitada a la pista.
 export function percentOf(value: number, scale: Scale): number {
   return ((clamp(value, scale.min, scale.max) - scale.min) / (scale.max - scale.min)) * 100
 }
@@ -26,8 +26,8 @@ export interface BandGeometry {
   haloWidth: number
 }
 
-// The band sits exactly on the interval; the halo is the same shape a little wider, symmetric around it
-// and never past the ends of the track.
+// La banda queda exactamente sobre el intervalo; el halo es la misma forma un poco más ancha, simétrica a su alrededor
+// y nunca pasa de los extremos de la pista.
 export function bandGeometry(interval: Interval, scale: Scale, halo = 3): BandGeometry {
   const left = percentOf(interval.lo, scale)
   const right = percentOf(interval.hi, scale)
@@ -41,7 +41,7 @@ export function bandGeometry(interval: Interval, scale: Scale, halo = 3): BandGe
   }
 }
 
-// Illustrative only: the half-width of a 95 % interval shrinks with the square root of the sample size.
+// Solo ilustrativo: la mitad del ancho de un intervalo de 95 % se reduce con la raíz cuadrada del tamaño de muestra.
 export function simulateInterval(base: { estimate: number; half: number }, n0: number, n: number): Interval {
   if (!(n > 0) || !(n0 > 0)) throw new RangeError('n debe ser positiva')
   const half = base.half * Math.sqrt(n0 / n)
@@ -57,7 +57,7 @@ export interface WeekRow {
   totalRespuestas: number
 }
 
-// The week card: how many teams have a result out of all the teams, and the responses of those loaded.
+// La tarjeta de la semana: cuántos equipos tienen resultado del total de equipos, y las respuestas de los que se cargaron.
 export function summarizeWeek(rows: Array<WeekRow | null | undefined>) {
   const loaded = rows.filter((r): r is WeekRow => Boolean(r))
   return {

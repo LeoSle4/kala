@@ -1,7 +1,7 @@
 import './Medidor.css'
 import './MedidorSegmentos.css'
 
-// Where a group stands against the publishing minimum: one segment per required response.
+// Cómo está un grupo frente al mínimo para publicar: un segmento por cada respuesta requerida.
 export function MedidorSegmentos({ tengo, minimo }: { tengo: number; minimo: number }) {
   return (
     <div className="medidor" role="img" aria-label={`${tengo} de ${minimo} respuestas`}>

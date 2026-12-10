@@ -1,5 +1,5 @@
-// Local differential privacy on the device. The server never sees a raw answer: it receives only what these
-// functions return. The math mirrors the backend (RandomizedResponse and Laplace mechanisms).
+// Privacidad diferencial local en el dispositivo. El servidor nunca ve una respuesta cruda: solo recibe lo que devuelven estas
+// funciones. La matemática replica la del backend (mecanismos RandomizedResponse y Laplace).
 
 export interface EscalaItem {
   valorMin: number
@@ -22,10 +22,10 @@ export interface EnvioItem {
   valorRuidoso?: number
 }
 
-// A source of uniform numbers in [0, 1). In production it must be cryptographically secure.
+// Una fuente de números uniformes en [0, 1). En producción debe ser criptográficamente segura.
 export type Uniforme = () => number
 
-// Randomized Response: send the truth with probability p, the opposite with 1 - p. epsilon = ln(p / (1 - p)).
+// Randomized Response: envía la verdad con probabilidad p y lo contrario con 1 - p. epsilon = ln(p / (1 - p)).
 export function aleatorizarRespuesta(verdad: boolean, p: number, uniforme: Uniforme): boolean {
   if (!(p > 0.5 && p < 1)) {
     throw new RangeError('p debe ser mayor que 0.5 y menor que 1')
@@ -33,7 +33,7 @@ export function aleatorizarRespuesta(verdad: boolean, p: number, uniforme: Unifo
   return uniforme() < p ? verdad : !verdad
 }
 
-// Laplace(0, scale) by inverse CDF. The open interval is enforced so the logarithm never sees 0.
+// Laplace(0, escala) por CDF inversa. Se fuerza el intervalo abierto para que el logaritmo nunca reciba 0.
 export function ruidoLaplace(escala: number, uniforme: Uniforme): number {
   if (!(escala > 0) || !Number.isFinite(escala)) {
     throw new RangeError('La escala del ruido debe ser positiva')
@@ -45,12 +45,12 @@ export function ruidoLaplace(escala: number, uniforme: Uniforme): number {
   return -escala * Math.sign(x || 1) * Math.log(1 - 2 * Math.abs(x))
 }
 
-// Laplace mechanism: value + Lap(delta / epsilon), delta = max - min. Never clamped: the server expects raw noise.
+// Mecanismo de Laplace: valor + Lap(delta / epsilon), con delta = max - min. Nunca se recorta: el servidor espera el ruido sin tocar.
 export function valorLaplace(valor: number, min: number, max: number, epsilon: number, uniforme: Uniforme): number {
   return valor + ruidoLaplace((max - min) / epsilon, uniforme)
 }
 
-// Turns a real answer into the only thing allowed to leave the phone.
+// Convierte una respuesta real en lo único que puede salir del teléfono.
 export function perturbarItem(item: ItemPendiente, valor: number, uniforme: Uniforme): EnvioItem {
   const { valorMin, valorMax } = item.escala
   if (!Number.isFinite(valor) || valor < valorMin || valor > valorMax) {
@@ -59,7 +59,7 @@ export function perturbarItem(item: ItemPendiente, valor: number, uniforme: Unif
   const base = { itemId: item.itemId, configuracionLdpId: item.configuracionLdpId }
   if (item.mecanismo === 'RANDOMIZED_RESPONSE') {
     if (item.probabilidadVerdad === null) throw new Error('El ítem no trae probabilidadVerdad')
-    // "Yes" is the top of the scale, as the server counts true answers as 1.
+    // "Sí" es el extremo alto de la escala, ya que el servidor cuenta las respuestas verdaderas como 1.
     return { ...base, respuestaRuidosa: aleatorizarRespuesta(valor === valorMax, item.probabilidadVerdad, uniforme) }
   }
   if (item.mecanismo === 'LAPLACE') {

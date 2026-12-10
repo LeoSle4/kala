@@ -12,8 +12,8 @@ export class ErrorApi extends Error {
 }
 
 export const MODO_DEMO = process.env.EXPO_PUBLIC_DEMO === '1'
-// On a real phone "localhost" is the phone itself: set EXPO_PUBLIC_API_URL to your computer's address.
-// The backend listens on 8090 (server.port in application.properties).
+// En un teléfono real "localhost" es el propio teléfono: define EXPO_PUBLIC_API_URL con la dirección de tu computadora.
+// El backend escucha en el 8090 (server.port en application.properties).
 const BASE = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8090'
 const CLAVE_REFRESH = 'kala.refresh'
 
@@ -24,6 +24,8 @@ interface Sesion {
   refreshToken: string
 }
 
+// Función base de TODOS los envíos del móvil: hace el fetch a BASE + ruta, añade el JWT en Authorization
+// y, si la respuesta no es 2xx, lanza un ErrorApi con el estado y un mensaje en español.
 async function pedir<T>(ruta: string, init: RequestInit = {}, conAuth = true): Promise<T> {
   const cabeceras: Record<string, string> = { 'Content-Type': 'application/json' }
   if (conAuth && accessToken) cabeceras.Authorization = `Bearer ${accessToken}`
@@ -53,7 +55,7 @@ async function guardar(sesion: Sesion | null) {
   else await SecureStore.deleteItemAsync(CLAVE_REFRESH)
 }
 
-// One refresh at a time: the backend rotates the token and treats reuse as theft.
+// Un solo refresh a la vez: el backend rota el token y trata su reutilización como un robo.
 let refrescando: Promise<boolean> | null = null
 
 async function refrescar(): Promise<boolean> {
@@ -84,6 +86,7 @@ async function conRenovacion<T>(ruta: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+  // Envía el formulario de login: POST /api/auth/login con { username, password }. Solo deja entrar a cuentas de EMPLEADO.
   async iniciarSesion(username: string, password: string): Promise<void> {
     if (MODO_DEMO) return
     const sesion = await pedir<Sesion>('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) }, false)
@@ -91,7 +94,7 @@ export const api = {
       accessToken = sesion.accessToken
       return pedir<{ roles: string[] }>('/api/auth/me')
     })()
-    // The backend sends Spring authorities ("ROLE_EMPLEADO").
+    // El backend envía autoridades de Spring ("ROLE_EMPLEADO").
     if (!perfil.roles.some((r) => r.replace(/^ROLE_/, '') === 'EMPLEADO')) {
       accessToken = null
       throw new ErrorApi(403, 'Esta app es para empleados. Usa el panel web de RRHH.')
@@ -108,23 +111,26 @@ export const api = {
     try {
       await pedir<void>('/api/auth/logout', { method: 'POST', body: JSON.stringify({ refreshToken }) }, false)
     } catch {
-      /* the local session is gone; the server expires its own */
+      /* la sesión local ya se borró; el servidor vence la suya */
     }
   },
   pendientes(): Promise<Cuestionario[]> {
     return MODO_DEMO ? Promise.resolve(cuestionariosDemo) : conRenovacion<Cuestionario[]>('/api/cuestionarios/pendientes')
   },
-  // The backend lets a person answer a questionnaire once per window, so every answer goes in one batch.
+  // Envía el check-in: POST /api/checkin/lote con { respuestas }, donde cada respuesta ya trae el ruido aplicado.
+  // El backend deja que una persona responda un cuestionario una vez por ventana, así que todas las respuestas van en un solo lote.
   async enviar(envios: EnvioItem[]): Promise<void> {
     if (MODO_DEMO) return
     await conRenovacion<void>('/api/checkin/lote', { method: 'POST', body: JSON.stringify({ respuestas: envios }) })
   },
-  // The server revokes every session on success, so the caller must sign out afterwards.
+  // Envía el formulario «Cambiar mi contraseña»: PUT /api/usuarios/me/clave con { claveActual, claveNueva }.
+  // El servidor revoca todas las sesiones al terminar bien, así que quien llama debe cerrar sesión después.
   async cambiarClave(claveActual: string, claveNueva: string): Promise<void> {
     if (MODO_DEMO) return
     await conRenovacion<void>('/api/usuarios/me/clave', { method: 'PUT', body: JSON.stringify({ claveActual, claveNueva }) })
   },
-  // Unlike a check-in, this message is deliberate and reaches the wellbeing coordinator with the person's identity.
+  // Envía el formulario «Pedir ayuda»: POST /api/ayuda/solicitudes con { mensaje } (null si el texto está vacío).
+  // A diferencia de un check-in, este mensaje es deliberado y llega al coordinador de bienestar con la identidad de la persona.
   async pedirAyuda(mensaje: string): Promise<Solicitud> {
     if (MODO_DEMO) return { id: 1, estado: 'PENDIENTE', mensaje: mensaje.trim() || null }
     const texto = mensaje.trim()

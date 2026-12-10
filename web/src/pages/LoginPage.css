@@ -35,8 +35,8 @@
 .login-pie a { color: var(--mar); font-weight: 700; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; text-decoration: none; transition: background-size var(--m-in) var(--ease); }
 .login-pie a:hover { background-size: 100% 1px; }
 
-/* Phones: the dark panel shrinks to logo, headline and one line, so the form is on screen at once. The noise animation
-   and the two claims are for wide screens, where there is room to show them. */
+/* Teléfonos: el panel oscuro se reduce al logo, el titular y una línea, para que el formulario se vea de inmediato. La animación del ruido
+   y las dos afirmaciones son para pantallas anchas, donde hay espacio para mostrarlas. */
 @media (max-width: 900px) {
   .login { grid-template-columns: 1fr; }
   .login-marca { grid-template-rows: auto auto; row-gap: 18px; padding: 22px 22px 28px; }

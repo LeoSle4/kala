@@ -20,6 +20,8 @@ export function AyudaScreen({ alVolver }: { alVolver: () => void }) {
     api.misSolicitudes().then(setSolicitudes, () => undefined)
   }, [])
 
+  // FORMULARIO «Pedir ayuda»: envía el mensaje (opcional) con api.pedirAyuda (POST /api/ayuda/solicitudes)
+  // y agrega la solicitud creada al principio de la lista.
   async function pedir() {
     setErrorSolicitud(null)
     setEnviando(true)

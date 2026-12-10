@@ -21,7 +21,7 @@
 }
 .chip:hover { border-color: #9fa79e; }
 .chip[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
-/* Below ~1280px the figure and the ledger no longer fit side by side: the ledger drops under the figure as three columns. */
+/* Por debajo de ~1280 px la figura y el registro ya no caben lado a lado: el registro baja debajo de la figura en tres columnas. */
 @media (max-width: 1280px) {
   .pc-cabeza { grid-template-columns: 1fr; gap: 22px; }
   .libro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; border-top: 0; align-self: stretch; }

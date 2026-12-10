@@ -14,6 +14,8 @@ export function CuentaPage() {
   const [ocupado, setOcupado] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  // FORMULARIO «Cambiar mi contraseña»: valida las tres claves en el front y envía la actual y la nueva con
+  // PUT /api/usuarios/me/clave (api.cambiarClave). Si sale bien, cierra la sesión.
   async function guardar(e: FormEvent) {
     e.preventDefault()
     const p = validarCambioClave(form)
@@ -23,10 +25,10 @@ export function CuentaPage() {
     setOcupado(true)
     try {
       await api.cambiarClave(form.actual, form.nueva)
-      // The server revokes every session on success, so go back to the login.
+      // El servidor revoca todas las sesiones al terminar bien, así que se vuelve al login.
       await cerrar()
     } catch (err) {
-      // A 401 after a valid session means the current password was wrong.
+      // Un 401 tras una sesión válida significa que la contraseña actual era incorrecta.
       if (err instanceof ErrorApi && err.estado === 401) setErrores({ actual: 'La contraseña actual no coincide.' })
       else setError(err instanceof Error ? err.message : 'No pudimos cambiar tu contraseña.')
     } finally {

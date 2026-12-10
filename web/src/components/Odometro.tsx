@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import './Odometro.css'
 
-// Three stacked 0-9 strips: the units digit makes two full turns and the tens one, like a real odometer.
+// Tres tiras apiladas de 0 a 9: el dígito de las unidades da dos vueltas completas y el de las decenas una, como un odómetro real.
 const FRANJA = Array.from({ length: 30 }, (_, i) => i % 10)
 
 const sinMovimiento = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// Mount it with `key={texto}` so a new value rolls again.
+// Móntalo con `key={texto}` para que un valor nuevo vuelva a girar.
 export function Odometro({ texto, animar = true }: { texto: string; animar?: boolean }) {
   const quieto = !animar || sinMovimiento()
   const [listo, setListo] = useState(quieto)
