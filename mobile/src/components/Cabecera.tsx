@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { color, fuente } from '../theme'
 
-// Help sits in the same top-right corner on every screen (WCAG 3.2.6 consistent help).
+// La ayuda está en la misma esquina superior derecha en todas las pantallas (WCAG 3.2.6, ayuda consistente).
 export function Cabecera({ alAyuda }: { alAyuda: () => void }) {
   return (
     <View style={estilos.fila}>

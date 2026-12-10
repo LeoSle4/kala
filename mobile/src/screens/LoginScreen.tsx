@@ -11,6 +11,8 @@ export function LoginScreen({ alEntrar }: { alEntrar: () => void }) {
   const [error, setError] = useState<string | null>(null)
   const [enviando, setEnviando] = useState(false)
 
+  // FORMULARIO DE LOGIN: lo dispara el botón «Entrar». Envía correo y contraseña con api.iniciarSesion
+  // (POST /api/auth/login). Si sale bien llama a alEntrar(); si la API responde 401 muestra el error.
   async function enviar() {
     setError(null)
     setEnviando(true)

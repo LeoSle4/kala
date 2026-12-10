@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { color } from '../theme'
 
-// A flat bone ground: no gradient, so the content carries the screen.
+// Un fondo plano color hueso: sin degradado, para que el contenido sea el protagonista de la pantalla.
 export function Fondo({ children }: { children: ReactNode }) {
   return (
     <View style={estilos.fondo}>

@@ -1,6 +1,6 @@
 import { aleatorizarRespuesta, perturbarItem, ruidoLaplace, valorLaplace, type ItemPendiente } from './ldp'
 
-// Deterministic PRNG so the statistical tests never flake.
+// PRNG determinista para que las pruebas estadísticas nunca fallen de forma intermitente.
 function mulberry32(semilla: number) {
   let a = semilla
   return () => {
@@ -40,7 +40,7 @@ describe('aleatorizarRespuesta (Randomized Response)', () => {
       if (enviado) si++
     }
     expect(verdad / n).toBeCloseTo(0.75, 2)
-    // Same unbiasing the server applies: (observed - (1 - p)) / (2p - 1).
+    // El mismo desajuste que corrige el servidor: (observado - (1 - p)) / (2p - 1).
     expect((si / n - 0.25) / 0.5).toBeCloseTo(0.65, 1)
   })
 
@@ -78,13 +78,13 @@ describe('ruidoLaplace', () => {
 
 describe('valorLaplace', () => {
   it('suma el ruido sin recortar al rango de la escala (el servidor lo exige así)', () => {
-    // u = 0.01 gives a large negative noise; the value must leave [0, 5].
+    // u = 0.01 da un ruido negativo grande; el valor debe salir de [0, 5].
     const v = valorLaplace(0, 0, 5, 1, () => 0.01)
     expect(v).toBeLessThan(0)
   })
 
   it('usa escala delta / epsilon', () => {
-    // Same u, doubling epsilon halves the noise.
+    // Con la misma u, duplicar epsilon reduce el ruido a la mitad.
     const a = valorLaplace(2, 0, 5, 1, () => 0.9) - 2
     const b = valorLaplace(2, 0, 5, 2, () => 0.9) - 2
     expect(a / b).toBeCloseTo(2, 6)

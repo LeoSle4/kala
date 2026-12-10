@@ -1,4 +1,4 @@
-// Orgánico tokens, mirrored from the web panel (DESIGN.md): flat bone ground, deep teal, Lora and Raleway.
+// Tokens de Orgánico, copiados del panel web (DESIGN.md): fondo plano color hueso, verde azulado profundo, Lora y Raleway.
 export const color = {
   nieblaAlta: '#f6f6f1',
   nieblaBaja: '#f6f6f1',

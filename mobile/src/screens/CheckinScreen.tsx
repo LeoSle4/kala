@@ -19,8 +19,8 @@ interface Props {
 
 type Fase = 'cargando' | 'elegir' | 'privacidad' | 'enviando' | 'listo' | 'yaRespondio' | 'vacio' | 'error'
 
-// A closing state (done, nothing to answer, already answered, error): one centred composition, so the screen is never
-// half empty. The ring-and-dot is the same mark the privacy moment uses; it is decoration, not a reward.
+// Un estado de cierre (terminado, nada que responder, ya respondido, error): una composición centrada, para que la pantalla nunca quede
+// medio vacía. El anillo con punto es la misma marca que usa el momento de privacidad; es decoración, no un premio.
 function Estado({ titulo, texto, conMarca = true, children }: { titulo: string; texto: string; conMarca?: boolean; children: ReactNode }) {
   return (
     <View style={estilos.centro}>
@@ -72,7 +72,7 @@ export function CheckinScreen({ alAyuda, alSalir, alCambiarClave, alSesionVencid
   const item = items[indice]
   const restantes = items.length - indice
 
-  // The noise is drawn once, at selection time, so the value shown is exactly the value sent.
+  // El ruido se sortea una sola vez, al elegir, así el valor mostrado es exactamente el valor enviado.
   function elegir(v: number) {
     if (!item) return
     setValor(v)
@@ -80,7 +80,10 @@ export function CheckinScreen({ alAyuda, alSalir, alCambiarClave, alSesionVencid
     setFase('privacidad')
   }
 
-  // The questionnaire is one submission: each answer waits on the phone and the last one sends them all together.
+  // El cuestionario es un solo envío: cada respuesta espera en el teléfono y la última las envía todas juntas.
+  // FORMULARIO DEL CHECK-IN: lo dispara el botón «Siguiente» / «Enviar». Mientras queden preguntas solo guarda la respuesta
+  // (ya con ruido) en el teléfono y pasa a la siguiente; en la última manda todo el lote con api.enviar
+  // (POST /api/checkin/lote). Un 409 significa que ya respondió esta vez y un 401 que la sesión venció.
   async function enviar() {
     if (!envio) return
     const lote = [...envios.slice(0, indice), envio]
@@ -112,7 +115,7 @@ export function CheckinScreen({ alAyuda, alSalir, alCambiarClave, alSesionVencid
     setFase('listo')
   }
 
-  // Going back keeps the earlier answers; only the one being changed is chosen again.
+  // Al volver atrás se conservan las respuestas anteriores; solo se vuelve a elegir la que se cambia.
   function cambiarRespuesta() {
     setValor(null)
     setEnvio(null)

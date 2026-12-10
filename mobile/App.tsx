@@ -34,7 +34,7 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       {pantalla === 'login' && <LoginScreen alEntrar={() => setPantalla('checkin')} />}
-      {/* Kept mounted behind the help screen so a half-answered check-in is not lost. */}
+      {/* Se mantiene montado detrás de la pantalla de ayuda para no perder un check-in a medio responder. */}
       {(pantalla === 'checkin' || pantalla === 'ayuda' || pantalla === 'clave') && (
         <View style={{ flex: 1, display: pantalla === 'checkin' ? 'flex' : 'none' }}>
           <CheckinScreen alAyuda={() => setPantalla('ayuda')} alSalir={() => void salir()} alCambiarClave={() => setPantalla('clave')} alSesionVencida={sesionVencida} />
