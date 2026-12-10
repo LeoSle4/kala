@@ -38,9 +38,9 @@ describe('validarNuevoEmpleado', () => {
     expect(validarNuevoEmpleado({ ...valido, email: 'ana@empresa' }).email).toBeDefined()
     expect(validarNuevoEmpleado({ ...valido, email: 'ana empresa@x.pe' }).email).toBeDefined()
   })
-  it('exige una clave de al menos 12 caracteres', () => {
-    expect(validarNuevoEmpleado({ ...valido, clave: 'corta-1234' }).clave).toBeDefined()
-    expect(validarNuevoEmpleado({ ...valido, clave: '123456789012' }).clave).toBeUndefined()
+  it('exige una clave de al menos 8 caracteres', () => {
+    expect(validarNuevoEmpleado({ ...valido, clave: '1234567' }).clave).toBeDefined()
+    expect(validarNuevoEmpleado({ ...valido, clave: '12345678' }).clave).toBeUndefined()
   })
   it('rechaza una clave de más de 72 bytes aunque tenga pocos caracteres', () => {
     expect(validarNuevoEmpleado({ ...valido, clave: 'é'.repeat(40) }).clave).toBeDefined() // 80 bytes

@@ -10,8 +10,9 @@ describe('validarCambioClave', () => {
   it('exige la contraseña actual', () => {
     expect(validarCambioClave({ ...valido, actual: '' }).actual).toBeDefined()
   })
-  it('exige una nueva de al menos 12 caracteres', () => {
-    expect(validarCambioClave({ ...valido, nueva: 'corta-1234', repetida: 'corta-1234' }).nueva).toBeDefined()
+  it('exige una nueva de al menos 8 caracteres', () => {
+    expect(validarCambioClave({ ...valido, nueva: '1234567', repetida: '1234567' }).nueva).toBeDefined()
+    expect(validarCambioClave({ ...valido, nueva: '12345678', repetida: '12345678' }).nueva).toBeUndefined()
   })
   it('rechaza una nueva de más de 72 bytes aunque tenga pocos caracteres', () => {
     const larga = 'é'.repeat(40)

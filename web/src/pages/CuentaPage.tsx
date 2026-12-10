@@ -58,7 +58,7 @@ export function CuentaPage() {
         <h2>Cambiar mi contraseña</h2>
         {campo('actual', 'Contraseña actual', 'current-password')}
         {campo('nueva', 'Contraseña nueva', 'new-password')}
-        <p className="cta-pista">Al menos 12 caracteres.</p>
+        <p className="cta-pista">Al menos 8 caracteres.</p>
         {campo('repetida', 'Repite la contraseña nueva', 'new-password')}
         <button type="button" className="cta-ver" aria-pressed={ver} onClick={() => setVer(!ver)}>{ver ? 'Ocultar contraseñas' : 'Mostrar contraseñas'}</button>
         {error && <p role="alert" className="cu-err">{error}</p>}

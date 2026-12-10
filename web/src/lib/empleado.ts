@@ -1,5 +1,5 @@
 // Las mismas reglas que el backend aplica a un empleado nuevo, para que el formulario diga qué está mal antes de enviar.
-export const CLAVE_MINIMA = 12
+export const CLAVE_MINIMA = 8
 export const CLAVE_MAXIMA_BYTES = 72 // bcrypt lee como máximo 72 bytes
 const LARGO_MAXIMO = 150
 const CORREO = /^[^@\s]+@[^@\s]+\.[^@\s]+$/

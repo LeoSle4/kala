@@ -186,7 +186,7 @@ class UsuarioControllerTest {
 
     @Test
     void claveNuevaInvalida_devuelve400SinRepetirla() throws Exception {
-        doThrow(new IllegalArgumentException("La clave debe tener entre 12 y 72 caracteres"))
+        doThrow(new IllegalArgumentException("La clave debe tener entre 8 y 72 caracteres"))
                 .when(service).cambiarClave(any(), any(), any());
 
         mockMvc.perform(put("/api/usuarios/me/clave").with(como("EMPLEADO")).with(csrf())

@@ -19,7 +19,7 @@ import org.springframework.stereotype.Component;
 public class AdminInicial implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(AdminInicial.class);
-    private static final int LARGO_MINIMO_CLAVE = 12;
+    private static final int LARGO_MINIMO_CLAVE = 8;
 
     // Se instancia aquí para no depender del SecurityConfig.
     private final PasswordEncoder encoder = new BCryptPasswordEncoder();

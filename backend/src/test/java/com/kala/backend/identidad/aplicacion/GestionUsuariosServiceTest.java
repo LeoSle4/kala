@@ -127,16 +127,25 @@ class GestionUsuariosServiceTest {
     // ---- reglas de las credenciales ----
 
     @Test
-    void laClaveDebeTenerEntre12Y72Caracteres() {
+    void laClaveDebeTenerEntre8Y72Caracteres() {
         when(empresas.existe(4L)).thenReturn(true);
 
-        assertThatThrownBy(() -> service.crearPersonal(4L, "a@kala.test", "Ana", "corta", RolPersonal.RRHH))
+        assertThatThrownBy(() -> service.crearPersonal(4L, "a@kala.test", "Ana", "x".repeat(7), RolPersonal.RRHH))
                 .isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> service.crearPersonal(4L, "a@kala.test", "Ana", "x".repeat(73), RolPersonal.RRHH))
                 .isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> service.crearPersonal(4L, "a@kala.test", "Ana", null, RolPersonal.RRHH))
                 .isInstanceOf(IllegalArgumentException.class);
         verify(usuarios, never()).guardar(any());
+    }
+
+    @Test
+    void unaClaveDe8CaracteresEsValida() {
+        when(empresas.existe(4L)).thenReturn(true);
+
+        service.crearPersonal(4L, "a@kala.test", "Ana", "x".repeat(8), RolPersonal.RRHH);
+
+        verify(usuarios).guardar(any());
     }
 
     @Test

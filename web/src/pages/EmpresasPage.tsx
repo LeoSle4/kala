@@ -207,7 +207,7 @@ export function EmpresasPage() {
                             <input id="pe-clave" type={verClave ? 'text' : 'password'} autoComplete="new-password" value={personal.clave} onChange={(ev) => setPersonal({ ...personal, clave: ev.target.value })} aria-invalid={erroresPersonal.clave ? true : undefined} aria-describedby={erroresPersonal.clave ? 'pe-err-clave' : undefined} />
                             <button type="button" className="em-ver" onClick={() => setVerClave(!verClave)} aria-pressed={verClave}>{verClave ? 'Ocultar' : 'Mostrar'}</button>
                           </div>
-                          {erroresPersonal.clave ? <p id="pe-err-clave" role="alert" className="em-err">{erroresPersonal.clave}</p> : <p className="em-pista">Al menos 12 caracteres. No se vuelve a mostrar.</p>}
+                          {erroresPersonal.clave ? <p id="pe-err-clave" role="alert" className="em-err">{erroresPersonal.clave}</p> : <p className="em-pista">Al menos 8 caracteres. No se vuelve a mostrar.</p>}
                         </div>
                       </div>
                       <div className="em-botones">

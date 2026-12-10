@@ -16,7 +16,7 @@ export KALA_DB_PASSWORD=<clave>
 export KALA_SESSION_SECRET=<secreto del HMAC del antiduplicado>
 export JWT_SECRET_BASE64=<clave de firma de los tokens, base64, 32 bytes o más>
 export KALA_ADMIN_EMAIL=<correo del administrador inicial>
-export KALA_ADMIN_PASSWORD=<clave de 12 caracteres o más>
+export KALA_ADMIN_PASSWORD=<clave de 8 caracteres o más>
 ./mvnw spring-boot:run
 ```
 
@@ -78,7 +78,7 @@ al mecanismo del ítem y que esté dentro de la cota de la escala.
 - Claims del JWT: `sub` (correo), `uid`, `roles` (`ROLE_ADMIN`, `ROLE_RRHH`, `ROLE_COORDINADOR_BIENESTAR`,
   `ROLE_EMPLEADO`), `empresaId` (no para ADMIN) y `equipoId` (solo empleados).
 - Cinco inicios de sesión fallidos de un correo en 15 minutos lo bloquean 15 minutos (429 con `Retry-After`).
-- Claves de 12 a 72 caracteres, guardadas con BCrypt. Los correos se normalizan en minúsculas.
+- Claves de 8 a 72 caracteres, guardadas con BCrypt. Los correos se normalizan en minúsculas.
 
 ## Endpoints
 
