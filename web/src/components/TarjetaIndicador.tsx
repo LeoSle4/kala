@@ -17,6 +17,12 @@ interface Props {
 
 // Cualquier indicador que no sea el principal: un promedio en su escala, o un grupo que aún no llega al mínimo.
 export function TarjetaIndicador({ item, total, retardo }: Props) {
+  const titulo = (
+    <>
+      <h2>{item.tema}</h2>
+      {item.texto && <p className="t-pregunta">{item.texto}</p>}
+    </>
+  )
   const margen = item.margenError95
   if (margen !== null && item.mediaEstimada !== null) {
     const min = item.valorMin ?? 0
@@ -25,7 +31,7 @@ export function TarjetaIndicador({ item, total, retardo }: Props) {
     const hi = redondea(Math.min(max, item.mediaEstimada + margen))
     return (
       <article className="tarjeta eleva sube">
-        <h2>{item.tema}</h2>
+        {titulo}
         <p className="t-valor">{dec(item.mediaEstimada)} <small>de {max}</small></p>
         <Medidor escala={{ min, max }} paso={1} intervalo={{ estimate: item.mediaEstimada, lo, hi }} formato={dec} retardo={retardo} />
         <p className="t-nota">Entre {dec(lo)} y {dec(hi)} con {total} respuestas. Más respuestas, menos margen.</p>
@@ -36,7 +42,7 @@ export function TarjetaIndicador({ item, total, retardo }: Props) {
     const est = item.proporcionEstimada * 100
     return (
       <article className="tarjeta eleva sube">
-        <h2>{item.tema}</h2>
+        {titulo}
         <p className="t-valor">{pct(est)} <small>dijo que sí</small></p>
         <Medidor
           escala={{ min: 0, max: 100 }} paso={10} formato={pct} retardo={retardo}
@@ -51,7 +57,7 @@ export function TarjetaIndicador({ item, total, retardo }: Props) {
   const propias = item.respuestas ?? (total < N_MINIMO ? total : null)
   return (
     <article className="tarjeta hatch sube">
-      <h2>{item.tema}</h2>
+      {titulo}
       <p className="t-valor apagado">Sin resultado</p>
       {propias !== null && <MedidorSegmentos tengo={propias} minimo={N_MINIMO} />}
       <p className="t-nota">

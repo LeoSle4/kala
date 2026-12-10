@@ -12,6 +12,10 @@
 .resumen-contenido { animation: aparece 260ms var(--ease) both; }
 .resumen-pares { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px; }
 .resumen-pares > :only-child { grid-column: 1 / -1; }
+.resumen-grupo { margin-top: 32px; }
+.resumen-grupo > header h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; }
+.resumen-grupo > header p { color: var(--tinta-2); margin-top: 4px; }
+.resumen-grupo .resumen-pares { margin-top: 14px; }
 .resumen-aviso, .resumen-demo { color: var(--tinta-2); }
 .resumen-demo { font-weight: 600; margin-bottom: 14px; }
 .resumen-notas { margin-top: 22px; font-size: 0.875rem; line-height: 1.6; color: var(--tinta-2); border-top: 1px solid var(--linea); padding-top: 14px; }

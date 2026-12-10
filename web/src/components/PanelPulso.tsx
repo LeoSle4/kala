@@ -16,11 +16,11 @@ interface Props {
 
 // El indicador principal de la semana. Móntalo con una key por equipo y semana para que su estado empiece limpio.
 export function PanelPulso({ item, total }: Props) {
-  if (!item || item.proporcionEstimada === null || item.margenError95 === null) return <SinResultado tema={item?.tema} total={total} propias={item?.respuestas ?? null} />
-  return <ConResultado tema={item.tema} total={total} estimado={Math.round(item.proporcionEstimada * 100)} mitad={item.margenError95 * 100} />
+  if (!item || item.proporcionEstimada === null || item.margenError95 === null) return <SinResultado tema={item?.tema} texto={item?.texto} total={total} propias={item?.respuestas ?? null} />
+  return <ConResultado tema={item.tema} texto={item.texto} total={total} estimado={Math.round(item.proporcionEstimada * 100)} mitad={item.margenError95 * 100} />
 }
 
-function ConResultado({ tema, total, estimado, mitad }: { tema: string; total: number; estimado: number; mitad: number }) {
+function ConResultado({ tema, texto, total, estimado, mitad }: { tema: string; texto?: string | null; total: number; estimado: number; mitad: number }) {
   const [n, setN] = useState(total)
   const intervalo = simulateInterval({ estimate: estimado, half: mitad }, total, n)
   // Tamaños de muestra redondos y fáciles de leer, por encima del actual y nunca por debajo.
@@ -34,6 +34,7 @@ function ConResultado({ tema, total, estimado, mitad }: { tema: string; total: n
             Pulso · {tema}
             <span className="pc-simulado">SIMULADO</span>
           </div>
+          {texto && <p className="pc-texto">{texto}</p>}
           <div className="pc-cifra">
             <b><Odometro key={estimado} texto={`${estimado} %`} /></b>
             <span>dijo que sí</span>
@@ -61,7 +62,7 @@ function ConResultado({ tema, total, estimado, mitad }: { tema: string; total: n
   )
 }
 
-function SinResultado({ tema, total, propias }: { tema: string | undefined; total: number; propias: number | null }) {
+function SinResultado({ tema, texto, total, propias }: { tema: string | undefined; texto?: string | null; total: number; propias: number | null }) {
   // El conteo propio de este ítem cuando el servidor lo envía; si no, el total del equipo, justo solo cuando todo el equipo está corto.
   const n = propias ?? (total < N_MINIMO ? total : null)
   return (
@@ -69,6 +70,7 @@ function SinResultado({ tema, total, propias }: { tema: string | undefined; tota
       <div className="pc-cabeza">
         <div>
           <div className="pc-pregunta">Pulso{tema ? ` · ${tema}` : ''}</div>
+          {texto && <p className="pc-texto">{texto}</p>}
           <div className="pc-cifra"><b className="apagada">Sin resultado</b></div>
           <p className="pc-pie">
             {n !== null
