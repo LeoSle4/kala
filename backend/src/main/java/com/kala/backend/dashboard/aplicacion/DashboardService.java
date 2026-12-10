@@ -26,7 +26,14 @@ public class DashboardService {
     // valorMin y valorMax son el rango de la escala del ítem: el panel los usa para dibujar el eje de una media.
     // respuestas es el n de este ítem en la ventana: el panel lo usa para decir cuántas faltan para el mínimo.
     public record ItemEstimado(Long itemId, String tema, Double proporcionEstimada, Double margenError95,
-                               Double mediaEstimada, Integer valorMin, Integer valorMax, Long respuestas) {
+                               Double mediaEstimada, Integer valorMin, Integer valorMax, Long respuestas,
+                               String cuestionario, String texto) {
+
+        public ItemEstimado(Long itemId, String tema, Double proporcionEstimada, Double margenError95,
+                            Double mediaEstimada, Integer valorMin, Integer valorMax, Long respuestas) {
+            this(itemId, tema, proporcionEstimada, margenError95, mediaEstimada, valorMin, valorMax, respuestas,
+                    null, null);
+        }
 
         public ItemEstimado(Long itemId, String tema, Double proporcionEstimada, Double margenError95) {
             this(itemId, tema, proporcionEstimada, margenError95, null, null, null, null);
@@ -86,15 +93,19 @@ public class DashboardService {
 
     private ItemEstimado estimar(FilaItem fila) {
         if (fila.n() < nMinimo) {
-            return new ItemEstimado(fila.itemId(), fila.tema(), null, null, null, fila.valorMin(), fila.valorMax(),
-                    fila.n());
+            return sinEstimado(fila);
         }
         ParametrosLdp parametros = new ParametrosLdp(fila.probabilidadVerdad(), fila.epsilon());
         return MecanismosLdp.buscar(fila.mecanismo())
                 .flatMap(m -> m.estimar(parametros, fila.valorMin(), fila.valorMax(), fila.suma(), fila.n()))
                 .map(e -> new ItemEstimado(fila.itemId(), fila.tema(), e.proporcionEstimada(), e.margenError95(),
-                        e.mediaEstimada(), fila.valorMin(), fila.valorMax(), fila.n()))
-                .orElseGet(() -> new ItemEstimado(fila.itemId(), fila.tema(), null, null, null,
-                        fila.valorMin(), fila.valorMax(), fila.n()));
+                        e.mediaEstimada(), fila.valorMin(), fila.valorMax(), fila.n(), fila.cuestionario(),
+                        fila.texto()))
+                .orElseGet(() -> sinEstimado(fila));
+    }
+
+    private static ItemEstimado sinEstimado(FilaItem fila) {
+        return new ItemEstimado(fila.itemId(), fila.tema(), null, null, null, fila.valorMin(), fila.valorMax(),
+                fila.n(), fila.cuestionario(), fila.texto());
     }
 }

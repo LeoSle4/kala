@@ -103,6 +103,21 @@ class DashboardServiceTest {
         assertThat(r.items().get(0).proporcionEstimada()).isNull();
     }
 
+    @Test
+    void cadaItemConservaSuCuestionarioYSuPregunta_conOSinResultado() {
+        when(repositorio.equipoPerteneceAEmpresa(EQUIPO, EMPRESA)).thenReturn(true);
+        when(repositorio.agregadosDeVentana(EQUIPO, LUNES, LUNES.plusDays(6))).thenReturn(List.of(
+                new FilaItem(7L, "Calma", 3L, "LAPLACE", null, new BigDecimal("1.000"), 0, 5, new BigDecimal("90"), 30,
+                        "WHO5", "Me he sentido tranquilo(a)"),
+                new FilaItem(8L, "Miedo", 3L, "LAPLACE", null, new BigDecimal("1.000"), 0, 3, new BigDecimal("9"), 3,
+                        "GAD7", "Ha sentido miedo")));
+
+        var items = service.consultar(USUARIO, EMPRESA, EQUIPO, LUNES).items();
+
+        assertThat(items).extracting(i -> i.cuestionario()).containsExactly("WHO5", "GAD7");
+        assertThat(items).extracting(i -> i.texto()).containsExactly("Me he sentido tranquilo(a)", "Ha sentido miedo");
+    }
+
     private FilaItem filaLaplace(String suma, int n) {
         return new FilaItem(7L, "WHO-5 Animo", 3L, "LAPLACE", null, new BigDecimal("1.000"), 0, 5,
                 new BigDecimal(suma), n);
