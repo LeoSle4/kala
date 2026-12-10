@@ -14,9 +14,10 @@
    - `KALA_DB_URL`: `jdbc:postgresql://<host>/<base>?sslmode=require`
    - `KALA_DB_USER`, `KALA_DB_PASSWORD`
    - `KALA_ADMIN_EMAIL`, `KALA_ADMIN_PASSWORD` (8 caracteres o más)
-3. Comprueba la dirección que te dio Render. Si no es `https://kala-api.onrender.com`, cámbiala en `web/vercel.json`.
+3. Comprueba la dirección que te dio Render. Si no es `https://kala-api-rsh0.onrender.com`, cámbiala en `web/vercel.json`
+   antes de pasar a Vercel: una dirección que no es la tuya recibiría las credenciales de quien inicie sesión.
 4. **Vercel:** *Add New > Project*, elige este repositorio y pon **Root Directory** = `web`. No hacen falta variables.
-5. **App móvil:** en `mobile/.env`, `EXPO_PUBLIC_API_URL=https://kala-api.onrender.com`.
+5. **App móvil:** en `mobile/.env`, `EXPO_PUBLIC_API_URL=https://kala-api-rsh0.onrender.com`.
 
 ## Desplegar la demo
 
