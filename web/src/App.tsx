@@ -12,7 +12,7 @@ import { SolicitudesPage } from './pages/SolicitudesPage'
 import { ResumenPage } from './pages/ResumenPage'
 import { PresupuestoPage } from './pages/PresupuestoPage'
 
-// The administration has no company of its own, so its home is the list of companies.
+// La administración no tiene empresa propia, así que su inicio es la lista de empresas.
 function Inicio() {
   const { perfil } = useSesion()
   return perfil?.roles.includes('ADMIN') ? <Navigate to="/empresas" replace /> : <ResumenPage />

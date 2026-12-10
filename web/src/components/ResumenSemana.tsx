@@ -3,7 +3,7 @@ import { summarizeWeek } from '../lib/gauge'
 import { N_MINIMO } from '../api/tipos'
 import './ResumenSemana.css'
 
-// The week at a glance. Its title and numbers follow the week that is selected.
+// La semana de un vistazo. Su título y sus números siguen la semana seleccionada.
 export function ResumenSemana({ rotulo, filas }: { rotulo: string; filas: Array<WeekRow | null> }) {
   const r = summarizeWeek(filas)
   return (

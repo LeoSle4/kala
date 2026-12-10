@@ -4,8 +4,8 @@ import { useSesion } from '../auth/SesionContext'
 import { MODO_DEMO } from '../api/cliente'
 import './Shell.css'
 
-// The administration manages companies, teams, and questionnaires; HR and wellbeing coordination work with their
-// own company's teams, people, and requests.
+// La administración gestiona empresas, equipos y cuestionarios; RRHH y la coordinación de bienestar trabajan con los
+// equipos, las personas y las solicitudes de su propia empresa.
 interface Seccion {
   ruta: string
   texto: string
@@ -36,7 +36,7 @@ export function Shell() {
   const rol = perfil?.roles.map((r) => ROL_TEXTO[r]).find(Boolean) ?? ''
   const secciones = perfil?.roles.includes('ADMIN') ? SECCIONES_ADMIN : SECCIONES_EMPRESA
   const { pathname } = useLocation()
-  // On a narrow screen the menu scrolls sideways: bring the current section into view so it is never hidden.
+  // En una pantalla estrecha el menú se desplaza de lado: se trae la sección actual a la vista para que nunca quede oculta.
   useEffect(() => {
     document.querySelector('.shell-tabs a.active')?.scrollIntoView({ inline: 'center', block: 'nearest' })
   }, [pathname])
@@ -54,7 +54,7 @@ export function Shell() {
           {MODO_DEMO && <span className="shell-etiqueta">Datos sintéticos</span>}
           <NavLink to="/cuenta" className="shell-cuenta-enlace">{rol} · Mi cuenta</NavLink>
           <button type="button" className="shell-salir" onClick={() => void cerrar()}>Salir</button>
-          {/* Help always sits in the same corner, last in the header (WCAG 3.2.6). */}
+          {/* La ayuda siempre está en la misma esquina, al final de la cabecera (WCAG 3.2.6). */}
           <NavLink to="/ayuda" className="boton boton-contorno">Ayuda</NavLink>
         </div>
       </header>

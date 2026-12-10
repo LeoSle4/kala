@@ -7,7 +7,7 @@
 .equipos-ficha div:first-child { border-top: 0; }
 .equipos-ficha dt { margin: 0; }
 .equipos-ficha dd { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--tinta); }
-/* A row whose value is a phrase, not a number, stacks its label above it so both stay aligned with the other rows. */
+/* Una fila cuyo valor es una frase, no un número, apila su etiqueta encima para que ambos sigan alineados con las demás filas. */
 .equipos-ficha .ficha-texto { flex-direction: column; align-items: flex-start; gap: 4px; }
 .equipos-ficha .ficha-texto dd { font-size: 1rem; }
 @media (max-width: 1000px) { .equipos-cuerpo { grid-template-columns: 1fr; gap: 24px; } }

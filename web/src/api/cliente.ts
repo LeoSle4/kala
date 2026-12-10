@@ -12,7 +12,7 @@ export class ErrorApi extends Error {
 const USAR_DEMO = import.meta.env.VITE_DEMO === '1'
 const CLAVE_REFRESH = 'kala.refresh'
 
-// The access token lives only in memory; the refresh token survives a reload in sessionStorage.
+// El token de acceso vive solo en memoria; el refresh token sobrevive a una recarga en sessionStorage.
 let accessToken: string | null = null
 
 function leerRefresh(): string | null {
@@ -28,7 +28,7 @@ function guardarRefresh(valor: string | null) {
     if (valor) sessionStorage.setItem(CLAVE_REFRESH, valor)
     else sessionStorage.removeItem(CLAVE_REFRESH)
   } catch {
-    /* storage unavailable: the session just won't survive a reload */
+    /* almacenamiento no disponible: la sesión simplemente no sobrevivirá a una recarga */
   }
 }
 
@@ -37,6 +37,8 @@ function guardar(sesion: Sesion | null) {
   guardarRefresh(sesion?.refreshToken ?? null)
 }
 
+// Función base de TODOS los envíos: hace el fetch a la API, añade el JWT en la cabecera Authorization y el
+// Content-Type JSON cuando hay cuerpo. Si la respuesta no es 2xx lanza un ErrorApi con el estado y el mensaje.
 async function pedir<T>(ruta: string, init: RequestInit = {}, conAuth = true): Promise<T> {
   const cabeceras = new Headers(init.headers)
   if (init.body) cabeceras.set('Content-Type', 'application/json')
@@ -53,7 +55,7 @@ async function pedir<T>(ruta: string, init: RequestInit = {}, conAuth = true): P
       const cuerpo = await respuesta.json() as { mensaje?: unknown }
       if (typeof cuerpo.mensaje === 'string' && cuerpo.mensaje.trim()) detalle = cuerpo.mensaje
     } catch {
-      /* Some responses have no JSON body. */
+      /* Algunas respuestas no traen cuerpo JSON. */
     }
     throw new ErrorApi(respuesta.status, detalle ?? mensajePara(respuesta.status))
   }
@@ -70,7 +72,7 @@ function mensajePara(estado: number): string {
   return 'Algo salió mal de nuestro lado. Inténtalo de nuevo en un momento.'
 }
 
-// One in-flight refresh at a time: the backend rotates the token and treats reuse as theft.
+// Un solo refresh en curso a la vez: el backend rota el token y trata su reutilización como un robo.
 let refrescando: Promise<boolean> | null = null
 
 async function refrescar(): Promise<boolean> {
@@ -100,13 +102,14 @@ async function conRenovacion<T>(ruta: string, init?: RequestInit): Promise<T> {
   }
 }
 
-// The backend sends Spring authorities ("ROLE_RRHH"); the panel works with the bare role name.
+// El backend envía autoridades de Spring ("ROLE_RRHH"); el panel trabaja con el nombre de rol sin prefijo.
 async function pedirPerfil(): Promise<Perfil> {
   const perfil = await pedir<Perfil>('/api/auth/me')
   return { ...perfil, roles: perfil.roles.map((r) => r.replace(/^ROLE_/, '') as Rol) }
 }
 
 export const api = {
+  // Envía el formulario de login: POST /api/auth/login con { username, password }, guarda los tokens y pide el perfil.
   async iniciarSesion(username: string, password: string): Promise<Perfil> {
     if (USAR_DEMO) return demo.perfil
     const sesion = await pedir<Sesion>('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) }, false)
@@ -125,7 +128,7 @@ export const api = {
     try {
       await pedir<void>('/api/auth/logout', { method: 'POST', body: JSON.stringify({ refreshToken }) }, false)
     } catch {
-      /* the local session is already gone; the server expires it on its own */
+      /* la sesión local ya se borró; el servidor la vence por su cuenta */
     }
   },
   equipos(empresaId?: number): Promise<Equipo[]> {
@@ -133,10 +136,12 @@ export const api = {
     const consulta = empresaId === undefined ? '' : `?empresaId=${empresaId}`
     return conRenovacion<Equipo[]>(`/api/equipos${consulta}`)
   },
+  // Envía el formulario «Nuevo equipo»: POST /api/equipos con { nombre, empresaId }.
   async crearEquipo(nombre: string, empresaId: number): Promise<Equipo> {
     if (USAR_DEMO) return demo.crearEquipo(nombre, empresaId)
     return conRenovacion<Equipo>('/api/equipos', { method: 'POST', body: JSON.stringify({ nombre, empresaId }) })
   },
+  // Envía el formulario «Renombrar equipo»: PUT /api/equipos/{id} con { nombre, empresaId }.
   async editarEquipo(id: number, nombre: string, empresaId: number): Promise<Equipo> {
     if (USAR_DEMO) return demo.editarEquipo(id, nombre)
     return conRenovacion<Equipo>(`/api/equipos/${id}`, { method: 'PUT', body: JSON.stringify({ nombre, empresaId }) })
@@ -148,6 +153,7 @@ export const api = {
   empleados(): Promise<Empleado[]> {
     return USAR_DEMO ? Promise.resolve(demo.empleados()) : conRenovacion<Empleado[]>('/api/empleados')
   },
+  // Envía el formulario «Nuevo empleado»: POST /api/empleados con los datos de la persona. Un 409 significa correo repetido.
   async crearEmpleado(d: NuevoEmpleadoSolicitud): Promise<void> {
     if (USAR_DEMO) {
       try {
@@ -173,6 +179,7 @@ export const api = {
   empresas(): Promise<Empresa[]> {
     return USAR_DEMO ? Promise.resolve(demo.empresas()) : conRenovacion<Empresa[]>('/api/empresas')
   },
+  // Envía el formulario «Nueva empresa»: POST /api/empresas con { ruc, nombre, rubro } sin espacios sobrantes. Un 409 significa RUC repetido.
   async crearEmpresa(d: { ruc: string; nombre: string; rubro: string }): Promise<void> {
     const cuerpo = { ruc: d.ruc.trim(), nombre: d.nombre.trim(), rubro: d.rubro.trim() }
     if (USAR_DEMO) return demo.crearEmpresa(cuerpo)
@@ -183,6 +190,7 @@ export const api = {
       throw e
     }
   },
+  // Envía el formulario «Editar empresa»: PUT /api/empresas/{id} con { ruc, nombre, rubro }.
   async editarEmpresa(id: number, d: { ruc: string; nombre: string; rubro: string }): Promise<void> {
     const cuerpo = { ruc: d.ruc.trim(), nombre: d.nombre.trim(), rubro: d.rubro.trim() }
     if (USAR_DEMO) return demo.editarEmpresa(id, cuerpo)
@@ -197,6 +205,7 @@ export const api = {
       throw e
     }
   },
+  // Envía el formulario «Alta de personal»: POST /api/admin/empresas/{id}/personal con correo, nombre, clave y rol.
   async crearPersonal(empresaId: number, d: { email: string; nombre: string; clave: string; rol: string }): Promise<void> {
     const cuerpo = { email: d.email.trim(), nombre: d.nombre.trim(), clave: d.clave, rol: d.rol }
     if (USAR_DEMO) return demo.crearPersonal(empresaId, cuerpo)
@@ -207,7 +216,8 @@ export const api = {
       throw e
     }
   },
-  // The server revokes every session when the password changes, so the caller must sign out afterwards.
+  // Envía el formulario «Cambiar mi contraseña»: PUT /api/usuarios/me/clave con { claveActual, claveNueva }.
+  // El servidor revoca todas las sesiones al cambiar la contraseña, así que quien llama debe cerrar sesión después.
   async cambiarClave(claveActual: string, claveNueva: string): Promise<void> {
     if (USAR_DEMO) return
     try {
@@ -236,6 +246,8 @@ export const api = {
   presupuesto(empresaId: number): Promise<Presupuesto> {
     return USAR_DEMO ? Promise.resolve(demo.presupuesto()) : conRenovacion<Presupuesto>(`/api/empresas/${empresaId}/presupuesto`)
   },
+  // Envía el formulario del presupuesto de privacidad: PUT /api/empresas/{id}/presupuesto con { epsilonMaximoPersona }.
+  // Un 422 significa que el máximo es menor que lo que ya usan los cuestionarios activos.
   async fijarPresupuesto(empresaId: number, epsilonMaximoPersona: number): Promise<Presupuesto> {
     if (USAR_DEMO) return demo.fijarPresupuesto(epsilonMaximoPersona)
     try {
@@ -248,6 +260,7 @@ export const api = {
   contactosAyuda(): Promise<ContactoAyuda[]> {
     return USAR_DEMO ? Promise.resolve(demo.contactos()) : conRenovacion<ContactoAyuda[]>('/api/ayuda/contactos')
   },
+  // Envía el formulario «Nuevo contacto de ayuda»: POST /api/ayuda/contactos (teléfono y correo vacíos se mandan como null).
   async crearContactoAyuda(d: { nombre: string; tipo: string; telefono: string; email: string }): Promise<void> {
     const cuerpo = { nombre: d.nombre.trim(), tipo: d.tipo, telefono: d.telefono.trim() || null, email: d.email.trim() || null }
     if (USAR_DEMO) return demo.crearContacto(cuerpo)

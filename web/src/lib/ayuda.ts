@@ -20,7 +20,7 @@ export interface NuevoContacto {
 
 export type ErroresContacto = Partial<Record<keyof NuevoContacto, string>>
 
-// The same rules as the backend: a name, a known type, and at least a phone or an email.
+// Las mismas reglas que el backend: un nombre, un tipo conocido y al menos un teléfono o un correo.
 export function validarContacto(d: NuevoContacto): ErroresContacto {
   const e: ErroresContacto = {}
   const nombre = d.nombre.trim()
@@ -41,7 +41,7 @@ export function validarContacto(d: NuevoContacto): ErroresContacto {
 
 const ORDEN: Record<string, number> = { PENDIENTE: 0, EN_ATENCION: 1, CERRADA: 2 }
 
-// Waiting first, then in attention, then closed; within a state, whoever has waited longest goes on top.
+// Primero las que esperan, luego las que están en atención y por último las cerradas; dentro de un estado, quien lleva más esperando va arriba.
 export function ordenarSolicitudes(lista: Solicitud[]): Solicitud[] {
   return [...lista].sort((a, b) => (ORDEN[a.estado] ?? 9) - (ORDEN[b.estado] ?? 9) || a.creadoEn.localeCompare(b.creadoEn))
 }
@@ -56,7 +56,7 @@ export function etiquetaEstado(estado: string): string {
 const MS_DIA = 86_400_000
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 
-// Whole calendar days between a moment and now, never negative.
+// Días calendario completos entre un momento y ahora, nunca negativos.
 export function diasDesde(iso: string, ahora: number = Date.now()): number {
   const desde = new Date(iso)
   const a = new Date(desde.getFullYear(), desde.getMonth(), desde.getDate()).getTime()

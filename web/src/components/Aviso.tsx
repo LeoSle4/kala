@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import './Aviso.css'
 
-// A confirmation that floats in a corner and leaves on its own, so the page never jumps. It is also a live region.
+// Una confirmación que flota en una esquina y se va sola, para que la página nunca salte. También es una región en vivo.
 export function Aviso({ mensaje, alCerrar, ms = 6000 }: { mensaje: string; alCerrar: () => void; ms?: number }) {
   useEffect(() => {
     if (!mensaje) return

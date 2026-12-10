@@ -8,7 +8,7 @@ export interface DatosEmpresa {
 
 export type ErroresEmpresa = Partial<Record<keyof DatosEmpresa, string>>
 
-// A Peruvian RUC is exactly 11 digits, the rule the backend enforces.
+// Un RUC peruano tiene exactamente 11 dígitos, la regla que aplica el backend.
 export function validarEmpresa(d: DatosEmpresa): ErroresEmpresa {
   const e: ErroresEmpresa = {}
   if (!/^\d{11}$/.test(d.ruc.trim())) e.ruc = 'El RUC debe tener exactamente 11 dígitos, sin espacios ni guiones.'
@@ -31,7 +31,7 @@ export interface NuevoPersonal {
 
 export type ErroresPersonal = Partial<Record<keyof NuevoPersonal, string>>
 
-// HR and wellbeing coordination follow the same name, email and password rules as an employee.
+// RRHH y la coordinación de bienestar siguen las mismas reglas de nombre, correo y contraseña que un empleado.
 export function validarNuevoPersonal(d: NuevoPersonal): ErroresPersonal {
   const { equipoId: _equipo, ...base } = validarNuevoEmpleado({ nombre: d.nombre, email: d.email, clave: d.clave, equipoId: 0 })
   void _equipo

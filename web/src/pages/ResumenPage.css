@@ -1,5 +1,5 @@
 .resumen { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
-/* The team list stays in view while the long column scrolls, so its empty lower half never reads as a gap. */
+/* La lista de equipos se mantiene a la vista mientras se desplaza la columna larga, así su mitad inferior vacía nunca parece un hueco. */
 .resumen-lateral { position: sticky; top: 24px; }
 .rotulo { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; color: var(--tinta-3); margin: 4px 0 14px; }
 .resumen-cabecera h1 { font-family: var(--serif); font-size: 3.25rem; line-height: 1.05; font-weight: 600; letter-spacing: -0.025em; }

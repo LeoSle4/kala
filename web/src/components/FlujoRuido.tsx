@@ -7,7 +7,7 @@ const H = 128
 const COLS = 16
 const ROWS = [16, 48, 80, 112]
 const GATE = W / 2
-const SPEED = 26 // px per second, linear in progress
+const SPEED = 26 // píxeles por segundo, lineal según el avance
 const SHARE_YES = 0.65
 
 interface Punto { fila: number; desfase: number; si: boolean; id: number }
@@ -51,7 +51,7 @@ function pintar(ctx: CanvasRenderingContext2D, t: number) {
     const dx = x - GATE
     const y = ROWS[p.fila]
 
-    // A ring leaves the spot where a value changes, then fades: after the gate you cannot tell which ones did.
+    // Un anillo sale del punto donde un valor cambia y luego se desvanece: tras la compuerta no se sabe cuáles cambiaron.
     if (despues && cambia && dx > 0 && dx < 90) {
       const q = dx / 90
       ctx.globalAlpha = 0.7 * (1 - q) * (1 - q)
@@ -74,15 +74,15 @@ function pintar(ctx: CanvasRenderingContext2D, t: number) {
   ctx.globalAlpha = 1
 }
 
-// The numbers shown under the diagram are expected values, not a sample of 64 dots (a sample that small swings
-// by ten points, which is the lesson of the panel, not of this diagram): the real share of "sí" among the dots,
-// what is seen on average after the noise, and what the panel recovers from it.
+// Los números bajo el diagrama son valores esperados, no una muestra de 64 puntos (una muestra tan pequeña oscila
+// diez puntos, y esa es la lección del panel, no de este diagrama): la proporción real de "sí" entre los puntos,
+// lo que se ve en promedio tras el ruido y lo que el panel recupera de él.
 const REAL = puntos.filter((p) => p.si).length / puntos.length
 const VISTO = expectedObserved(REAL)
 const PORCENTAJES = { real: Math.round(REAL * 100), visto: Math.round(VISTO * 100), panel: Math.round(debias(VISTO) * 100) }
 
-// Answers travel left to right, slow down through the noise gate and about one in four changes value there.
-// The two percentages are counted from the dots on screen: individuals change, the total hardly moves.
+// Las respuestas viajan de izquierda a derecha, frenan en la compuerta de ruido y una de cada cuatro cambia de valor ahí.
+// Los dos porcentajes se cuentan a partir de los puntos en pantalla: los individuos cambian, el total casi no se mueve.
 export function FlujoRuido() {
   const lienzo = useRef<HTMLCanvasElement>(null)
   

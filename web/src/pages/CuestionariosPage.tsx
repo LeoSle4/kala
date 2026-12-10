@@ -72,7 +72,7 @@ export function CuestionariosPage() {
     }
   }, [empresaId, manejar])
 
-  // `junto` is where the error is shown: next to the budget field, or at the top for the rest.
+  // `junto` indica dónde se muestra el error: junto al campo del presupuesto, o arriba para el resto.
   async function ejecutar(accion: () => Promise<unknown>, mensaje: string, junto: 'arriba' | 'maximo' = 'arriba'): Promise<boolean> {
     if (empresaId === null || empresaId === undefined) return false
     setError(null)
@@ -91,6 +91,8 @@ export function CuestionariosPage() {
     }
   }
 
+  // FORMULARIO «Máximo por persona»: valida el valor y lo envía con PUT /api/empresas/{id}/presupuesto
+  // (api.fijarPresupuesto). El error de la API se muestra junto al campo.
   async function guardarMaximo(e: FormEvent) {
     e.preventDefault()
     const r = validarMaximo(maximo)

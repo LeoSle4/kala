@@ -8,7 +8,7 @@ export interface CambioClave {
 
 export type ErroresClave = Partial<Record<keyof CambioClave, string>>
 
-// The rules the server applies when someone changes their own password.
+// Las reglas que aplica el servidor cuando alguien cambia su propia contraseña.
 export function validarCambioClave(d: CambioClave): ErroresClave {
   const e: ErroresClave = {}
   if (!d.actual) e.actual = 'Escribe tu contraseña actual.'

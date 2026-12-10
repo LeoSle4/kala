@@ -6,14 +6,14 @@ interface Props {
   paso: number
   intervalo: Interval
   formato: (n: number) => string
-  // Delay in ms before the band opens, so several gauges on one screen do not open together.
+  // Retraso en ms antes de que se abra la banda, para que varios medidores en una pantalla no se abran a la vez.
   retardo?: number
-  // True while the interval is being simulated: the band glides instead of re-opening.
+  // Es verdadero mientras se simula el intervalo: la banda se desliza en vez de abrirse de nuevo.
   desliza?: boolean
 }
 
-// One instrument for every indicator: a scale, a symmetric band for the 95 % interval, brackets with their
-// values and the estimate. Hovering or focusing it explains what the band means.
+// Un solo instrumento para todos los indicadores: una escala, una banda simétrica para el intervalo de 95 %, corchetes con sus
+// valores y la estimación. Al pasar el cursor o enfocarlo se explica qué significa la banda.
 export function Medidor({ escala, paso, intervalo, formato, retardo = 0, desliza = false }: Props) {
   const g = bandGeometry(intervalo, escala)
   const marcas = Math.round((escala.max - escala.min) / paso)

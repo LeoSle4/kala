@@ -4,7 +4,7 @@ import { Medidor } from './Medidor'
 import { MedidorSegmentos } from './MedidorSegmentos'
 import './TarjetaIndicador.css'
 
-// Decimal comma, as in the rest of the product copy.
+// Coma decimal, como en el resto de los textos del producto.
 const dec = (n: number) => String(Math.round(n * 10) / 10).replace('.', ',')
 const pct = (n: number) => `${Math.round(n)} %`
 const redondea = (n: number) => Math.round(n * 10) / 10
@@ -15,7 +15,7 @@ interface Props {
   retardo: number
 }
 
-// Any indicator other than the headline: a mean on its scale, or a group still short of the minimum.
+// Cualquier indicador que no sea el principal: un promedio en su escala, o un grupo que aún no llega al mínimo.
 export function TarjetaIndicador({ item, total, retardo }: Props) {
   const margen = item.margenError95
   if (margen !== null && item.mediaEstimada !== null) {
@@ -46,8 +46,8 @@ export function TarjetaIndicador({ item, total, retardo }: Props) {
       </article>
     )
   }
-  // The item's own count when the server sends it; otherwise the team total, which is only a fair measure when the
-  // whole team is under the minimum. Without either we say the item fell short and invent no number.
+  // El conteo propio del ítem cuando el servidor lo envía; si no, el total del equipo, que solo es una medida justa cuando
+  // todo el equipo está bajo el mínimo. Sin ninguno de los dos decimos que el ítem no llegó y no inventamos ningún número.
   const propias = item.respuestas ?? (total < N_MINIMO ? total : null)
   return (
     <article className="tarjeta hatch sube">

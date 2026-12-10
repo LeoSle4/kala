@@ -84,10 +84,10 @@ export interface ItemDashboard {
   proporcionEstimada: number | null
   margenError95: number | null
   mediaEstimada: number | null
-  // Range of the item's answer scale; the axis of a mean is drawn from it.
+  // Rango de la escala de respuesta del ítem; de ahí se dibuja el eje de un promedio.
   valorMin?: number | null
   valorMax?: number | null
-  // How many responses this item had in the window. Older servers do not send it.
+  // Cuántas respuestas tuvo este ítem en la ventana. Los servidores antiguos no lo envían.
   respuestas?: number | null
 }
 

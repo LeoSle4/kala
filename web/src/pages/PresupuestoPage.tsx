@@ -40,6 +40,8 @@ export function PresupuestoPage() {
     cargarPresupuesto()
   }, [empresaId])
 
+  // FORMULARIO «Presupuesto de privacidad»: comprueba que el valor sea mayor que 0 y no pase de 999.999, y lo envía con
+  // PUT /api/empresas/{id}/presupuesto (api.fijarPresupuesto).
   async function handleGuardar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setErrorValidacion(null)

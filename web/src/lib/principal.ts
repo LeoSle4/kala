@@ -1,7 +1,7 @@
 import type { ItemDashboard } from '../api/tipos'
 
-// The headline panel draws a yes/no share, so only an indicator on a 0-to-1 scale can be the headline. Without scale
-// information (older servers) an item without a mean keeps its old role.
+// El panel principal dibuja una proporción de sí/no, así que solo un indicador en escala de 0 a 1 puede ser el principal. Sin información
+// de escala (servidores antiguos), un ítem sin promedio conserva su rol anterior.
 function esSiNo(item: ItemDashboard): boolean {
   if (item.valorMin != null && item.valorMax != null) return item.valorMax - item.valorMin === 1
   return item.mediaEstimada === null

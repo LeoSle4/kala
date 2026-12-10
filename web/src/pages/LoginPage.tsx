@@ -17,6 +17,8 @@ export function LoginPage() {
 
   if (!cargando && perfil) return <Navigate to="/" replace />
 
+  // FORMULARIO DE LOGIN: se ejecuta al enviar el <form>. Evita recargar la página y llama a iniciar(), que manda
+  // el correo y la contraseña a POST /api/auth/login. Si la API responde 401 muestra un mensaje de credenciales.
   async function enviar(e: FormEvent) {
     e.preventDefault()
     setError(null)

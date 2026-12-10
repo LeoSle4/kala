@@ -1,4 +1,4 @@
-// Lima has no daylight saving: UTC-5 all year. The dashboard window starts on Monday.
+// Lima no tiene horario de verano: UTC-5 todo el año. La ventana del dashboard empieza el lunes.
 const MS_DIA = 86_400_000
 
 function aIso(fecha: Date): string {
@@ -7,7 +7,7 @@ function aIso(fecha: Date): string {
 
 export function lunesActual(ahora: number = Date.now()): string {
   const lima = new Date(ahora - 5 * 3_600_000)
-  const dia = lima.getUTCDay() // 0 = Sunday
+  const dia = lima.getUTCDay() // 0 = domingo
   const atras = (dia + 6) % 7
   return aIso(new Date(lima.getTime() - atras * MS_DIA))
 }

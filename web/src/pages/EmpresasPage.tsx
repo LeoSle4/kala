@@ -43,6 +43,7 @@ export function EmpresasPage() {
     }
   }, [esAdmin, manejar])
 
+  // Ejecuta un envío al backend: bloquea los botones, espera la respuesta, recarga la lista y muestra el aviso o el error.
   async function ejecutar(accion: () => Promise<unknown>, mensaje: string): Promise<boolean> {
     setError(null)
     setOcupado(true)
@@ -59,6 +60,8 @@ export function EmpresasPage() {
     }
   }
 
+  // FORMULARIO «Nueva empresa»: valida RUC, nombre y rubro en el front y, si no hay errores, los envía con
+  // POST /api/empresas (api.crearEmpresa). Si se creó, limpia el formulario.
   async function crear(e: FormEvent) {
     e.preventDefault()
     const p = validarEmpresa(nueva)
@@ -67,6 +70,7 @@ export function EmpresasPage() {
     if (await ejecutar(() => api.crearEmpresa(nueva), `Empresa ${nueva.nombre.trim()} creada.`)) setNueva(EMPRESA_VACIA)
   }
 
+  // FORMULARIO «Editar empresa»: valida los datos y los envía con PUT /api/empresas/{id} (api.editarEmpresa).
   async function guardar(e: FormEvent, id: number) {
     e.preventDefault()
     const p = validarEmpresa(edicion)
@@ -75,6 +79,8 @@ export function EmpresasPage() {
     if (await ejecutar(() => api.editarEmpresa(id, edicion), `Empresa ${edicion.nombre.trim()} actualizada.`)) setModo(null)
   }
 
+  // FORMULARIO «Alta de personal»: crea la cuenta de RRHH o de coordinación de una empresa con
+  // POST /api/admin/empresas/{id}/personal (api.crearPersonal). La clave inicial no se vuelve a mostrar.
   async function altaPersonal(e: FormEvent, empresa: Empresa) {
     e.preventDefault()
     const p = validarNuevoPersonal(personal)

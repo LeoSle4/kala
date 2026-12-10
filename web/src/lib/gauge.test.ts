@@ -32,7 +32,7 @@ describe('simulateInterval', () => {
     expect(simulateInterval({ estimate: 65, half: 31 }, 38, 38)).toEqual({ estimate: 65, lo: 34, hi: 96 })
   })
   it('con más respuestas el margen baja con la raíz de n', () => {
-    const r = simulateInterval({ estimate: 50, half: 20 }, 100, 400) // half / 2
+    const r = simulateInterval({ estimate: 50, half: 20 }, 100, 400) // la mitad / 2
     expect(r.lo).toBe(40)
     expect(r.hi).toBe(60)
   })
